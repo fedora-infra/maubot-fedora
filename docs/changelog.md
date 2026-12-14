@@ -12,6 +12,17 @@ This project uses [*towncrier*](https://towncrier.readthedocs.io/) and the chang
 
 <!-- towncrier release notes start -->
 
+## [0.5.0](https://github.com/fedora-infra/maubot-fedora/tree/0.5.0) - 2026-12-14
+
+
+### Added
+
+- Publish the sender's cookie totals in the `maubot.cookie.give.v1` message. The
+  body now includes `sender_total` and `sender_count_by_release` alongside the
+  recipient's existing `total` and `count_by_release`, so consumers can count
+  cookies given away without changing how cookies received are counted. Older
+  messages that lack the new optional fields still validate. [#161](https://github.com/fedora-infra/maubot-fedora/issues/161)
+
 ## [0.4.2](https://github.com/fedora-infra/maubot-fedora/tree/0.4.2) - 2026-08-05
 
 
