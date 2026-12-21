@@ -71,11 +71,13 @@ def matrix_ids_from_ircnicks(ircnicks):
     for nick in ircnicks or []:
         if nick.startswith("matrix://"):
             # should be "matrix://matrix.org/username"
-            m = nick.replace("matrix://", "").split("/")
-            # m should be ['matrix.org', "username"]
-            mxids.append(f"@{m[1]}:{m[0]}")
+            server, _, username = nick.removeprefix("matrix://").partition("/")
+            if server and username and "/" not in username:
+                mxids.append(f"@{username}:{server}")
         elif nick.startswith("matrix:/"):
-            mxids.append(f"{nick.replace('matrix:/', '@')}:fedora.im")
+            username = nick.removeprefix("matrix:/")
+            if username:
+                mxids.append(f"@{username}:fedora.im")
     return mxids
 
 

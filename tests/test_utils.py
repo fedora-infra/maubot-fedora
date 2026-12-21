@@ -124,3 +124,20 @@ def test_get_rowcount_postgres():
             self.scheme = Scheme.POSTGRES
 
     assert fedora.utils.get_rowcount(mock_db(), "row1 row2 row3 3") == 3
+
+
+def test_matrix_ids_from_incomplete_ircnicks():
+    ircnicks = [
+        "ordinarynick",
+        "matrix://example.com",
+        "matrix://example.com/",
+        "matrix:///someone",
+        "matrix://example.com/someone/extra",
+        "matrix:/",
+        "matrix:/legacy",
+        "matrix://example.com:8448/modern",
+    ]
+    assert fedora.utils.matrix_ids_from_ircnicks(ircnicks) == [
+        "@legacy:fedora.im",
+        "@modern:example.com:8448",
+    ]

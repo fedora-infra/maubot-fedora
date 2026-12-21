@@ -157,6 +157,28 @@ async def test_group_members_mentions(bot, plugin, respx_mock, monkeypatch):
     assert bot.sent[0].content.formatted_body == expected_formatted_body
 
 
+async def test_group_members_with_incomplete_matrix_address(bot, plugin, respx_mock, monkeypatch):
+    respx_mock.get("http://fasjson.example.com/v1/groups/dummygroup/members/").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "result": [
+                    {"username": "member1", "ircnicks": ["matrix://example.com"]},
+                    {
+                        "username": "member2",
+                        "ircnicks": ["matrix://example.com/", "matrix://example.com/member2"],
+                    },
+                ]
+            },
+        )
+    )
+    monkeypatch.setattr(bot.client, "get_joined_members", mock.AsyncMock(return_value={}))
+    await bot.send("!group members dummygroup")
+    assert len(bot.sent) == 1
+    assert bot.sent[0].content.body == "Members of dummygroup: member1, member2"
+    assert "https://matrix.to/#/@member2:example.com" in bot.sent[0].content.formatted_body
+
+
 @pytest.mark.parametrize("pronouns", [None, ["they / them", "mx"]])
 @pytest.mark.parametrize("alias", [None, "hi", "hello", "hello2", "hellomynameis"])
 async def test_user_hello(bot, plugin, respx_mock, monkeypatch, pronouns, alias):
