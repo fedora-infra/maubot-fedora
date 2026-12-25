@@ -3,7 +3,7 @@ A maubot plugin for Fedora Project actions. This plugin is basically
 what powers the "zodbot" bot on fedora.im.
 
 **please note**
-* meetbot is a seperate plugin, maubot-meetings
+* meetbot is a separate plugin, maubot-meetings
 * we use [matrix-bots](https://github.com/fedora-infra/matrix-bots)
   to track overall issues for all the Fedora bots
   (so far just zodbot and meetbot)

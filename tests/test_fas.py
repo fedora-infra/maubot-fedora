@@ -93,7 +93,7 @@ async def test_group_members_massive_group(bot, plugin, respx_mock):
     await bot.send("!group members massivegroup")
     assert len(bot.sent) == 1
     assert (
-        bot.sent[0].content.body == "massivegroup has 299 members and thats too many to dump here"
+        bot.sent[0].content.body == "massivegroup has 299 members and that's too many to dump here"
     )
 
 
