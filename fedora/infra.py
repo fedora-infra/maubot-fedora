@@ -109,7 +109,7 @@ class InfraHandler(Handler):
             return
         await evt.respond(f"{fasusername} has been added to the oncall list")
 
-    @oncall.subcommand(name="remove", help="Remove a user to the current oncall list")
+    @oncall.subcommand(name="remove", help="Remove a user from the current oncall list")
     @command.argument("username", pass_raw=True, required=True)
     async def oncall_remove(self, evt: MessageEvent, username: str) -> None:
         if evt.room_id != self.plugin.config["controlroom"]:

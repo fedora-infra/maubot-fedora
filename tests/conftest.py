@@ -49,7 +49,7 @@ async def plugin(bot, db):
         "pagureio_url": "http://pagure.example.com",
         "forge_url": "http://forge.example.com",
         "pagureio_issue_aliases": {
-            # Made up repo name for testing purpuses
+            # Made up repo name for testing purposes
             "repofoo": "repofoo-project"
         },
         "forge_aliases": {

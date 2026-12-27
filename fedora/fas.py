@@ -55,7 +55,7 @@ class FasHandler(Handler):
 
         if len(users) > 200:
             await evt.respond(
-                f"{groupname} has {len(users)} {membership_type} and thats too many to dump here"
+                f"{groupname} has {len(users)} {membership_type} and that's too many to dump here"
             )
             return
 

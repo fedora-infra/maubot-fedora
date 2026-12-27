@@ -54,7 +54,7 @@ class FasjsonClient:
         return response.json().get("result")
 
     async def get_user(self, username, params=None):
-        """looks up a group by the groupname"""
+        """looks up a user by the username"""
         try:
             response = await self._get("/".join(["users", username]), params=params)
         except NoResult as e:
@@ -64,14 +64,14 @@ class FasjsonClient:
         return response.json().get("result")
 
     async def search_users(self, params=None):
-        """looks up a group by the groupname"""
+        """looks up users by the search parameters"""
         response = await self._get("/".join(["search", "users"]), params=params)
         return response.json().get("result")
 
     async def get_users_by_matrix_id(self, matrix_id: str) -> dict | str:
         """looks up a user by the matrix id"""
 
-        # Fedora Accounts stores these strangly but this is to handle that
+        # Fedora Accounts stores these strangely but this is to handle that
         try:
             matrix_username, matrix_server = MATRIX_USER_RE.findall(matrix_id)[0]
         except (ValueError, IndexError) as e:
