@@ -97,7 +97,8 @@ class FasjsonClient:
             )
         elif len(searchresult) == 0:
             raise InfoGatherError(
-                f"No Fedora Accounts users have the {matrix_id} Matrix Account defined"
+                f"No Fedora Accounts users have the {matrix_id} Matrix Account defined. "
+                "You can add your Matrix ID to your profile at https://accounts.fedoraproject.org/"
             )
 
         return searchresult[0]

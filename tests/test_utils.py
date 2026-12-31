@@ -90,8 +90,9 @@ async def test_get_fasuser(bot, plugin, respx_mock, username, mention, expected,
             result = await fedora.utils.get_fasuser(username, message, plugin.fasjsonclient)
         if ":" in username or mention is not None:
             assert (
-                str(exc.value)
-                == f"No Fedora Accounts users have the {mention or username} Matrix Account defined"
+                str(exc.value) == f"No Fedora Accounts users have the {mention or username} "
+                "Matrix Account defined. "
+                "You can add your Matrix ID to your profile at https://accounts.fedoraproject.org/"
             )
         else:
             assert str(exc.value) == f"Sorry, but Fedora Accounts user '{username}' does not exist"

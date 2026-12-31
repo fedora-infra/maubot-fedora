@@ -1,0 +1,1 @@
+When zodbot can't find a Fedora Accounts user for a Matrix ID, its reply now links to https://accounts.fedoraproject.org/ so people know where to add their Matrix ID.
